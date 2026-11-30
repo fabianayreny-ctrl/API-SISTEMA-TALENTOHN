@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TalentoHn | Bolsa de Empleo</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <header class="topbar">
+
+        <a class="brand" href="#">
+            <span class="brand-mark">TH</span>
+            <span>Talento<span class="accent">Hn</span></span>
+        </a>
+
+        <nav>
+            <a href="#vacantes">Vacantes</a>
+            <a href="#como-funciona">Cómo funciona</a>
+            <a href="#empresas">Empresas</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="btn btn-light" onclick="mostrar('login')">
+                Iniciar sesión
+            </button>
+
+            <button class="btn btn-primary" onclick="mostrar('registro')">
+                Crear cuenta
+            </button>
+        </div>
+
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+
+        <!-- PORTADA -->
+        <section class="hero">
+
+            <div class="hero-copy">
+
+                <span class="eyebrow">
+                    TU PRÓXIMA OPORTUNIDAD COMIENZA AQUÍ
+                </span>
+
+                <h1>
+                    El talento encuentra su lugar.
+                </h1>
+
+                <p>
+                    Conectamos personas con empresas que buscan nuevas ideas,
+                    habilidades y ganas de crecer.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a class="btn btn-primary" href="#vacantes">
+                        Explorar vacantes
+                    </a>
+
+                    <button class="btn btn-outline" onclick="mostrar('registro')">
+                        Publicar mi perfil
+                    </button>
+
+                </div>
+
+                <div class="trust">
+                    <span>✓ Vacantes actualizadas</span>
+                    <span>✓ Perfiles profesionales</span>
+                    <span>✓ Postulación sencilla</span>
+                </div>
+
+            </div>
+
+
+            <!-- TARJETA DECORATIVA -->
+         <!-- BANNER CON IMAGEN PROPIA -->
+<div class="hero-art">
+    <img
+        src="TalentoHn.png"
+        alt="TalentoHn - Conectamos talento con oportunidades"
+        class="hero-banner"
+    >
+</div>
+        </section>
+
+
+        <!-- ESTADÍSTICAS -->
+        <section class="stats">
+
+            <div>
+                <strong>01</strong>
+                <span>Un perfil profesional</span>
+            </div>
+
+            <div>
+                <strong>02</strong>
+                <span>Oportunidades en un solo lugar</span>
+            </div>
+
+            <div>
+                <strong>03</strong>
+                <span>Conexiones con empresas</span>
+            </div>
+
+        </section>
+
+
+        <!-- VACANTES -->
+        <section id="vacantes" class="section">
+
+            <div class="section-head">
+
+                <div>
+                    <span class="eyebrow">OPORTUNIDADES</span>
+
+                    <h2>Vacantes recientes</h2>
+
+                    <p>
+                        Descubre puestos que podrían ser el siguiente paso
+                        en tu carrera.
+                    </p>
+                </div>
+
+                <div class="search">
+
+                    <input
+                        type="text"
+                        id="buscar"
+                        placeholder="Buscar por puesto o empresa"
+                    >
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="cargarVacantes()"
+                    >
+                        Buscar
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="vacantes-lista" class="jobs">
+
+                <p class="muted">
+                    Cargando vacantes...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CÓMO FUNCIONA -->
+        <section id="como-funciona" class="section how">
+
+            <span class="eyebrow">
+                SENCILLO Y CLARO
+            </span>
+
+            <h2>
+                Tu camino empieza en tres pasos
+            </h2>
+
+            <div class="steps">
+
+                <article>
+
+                    <span>01</span>
+
+                    <h3>Crea tu cuenta</h3>
+
+                    <p>
+                        Regístrate como candidato o empresa y completa tus datos.
+                    </p>
+
+                </article>
+
+
+                <article>
+
+                    <span>02</span>
+
+                    <h3>Conecta</h3>
+
+                    <p>
+                        Explora vacantes o publica oportunidades para encontrar talento.
+                    </p>
+
+                </article>
+
+
+                <article>
+
+                    <span>03</span>
+
+                    <h3>Avanza</h3>
+
+                    <p>
+                        Postúlate, revisa solicitudes y mantén seguimiento
+                        desde tu panel.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECCIÓN PARA EMPRESAS -->
+        <section id="empresas" class="cta">
+
+            <div>
+
+                <span class="eyebrow">
+                    PARA EMPRESAS
+                </span>
+
+                <h2>
+                    Encuentra el talento que impulsa tus ideas.
+                </h2>
+
+                <p>
+                    Publica oportunidades y administra tus postulaciones
+                    desde un solo espacio.
+                </p>
+
+            </div>
+
+            <button
+                class="btn btn-white"
+                onclick="mostrar('registro', 'empresa')"
+            >
+                Registrar mi empresa
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+
+        <a class="brand" href="#">
+
+            <span class="brand-mark">TH</span>
+
+            <span>
+                Talento<span class="accent">Hn</span>
+            </span>
+
+        </a>
+
+        <p>
+            Conectamos talento con oportunidades.
+        </p>
+
+        <small>
+            © 2026 TalentoHn · Bolsa de empleo
+        </small>
+
+    </footer>
+
+
+    <!-- VENTANA DE REGISTRO E INICIO DE SESIÓN -->
+    <div id="modal" class="modal hidden">
+
+        <div class="modal-box">
+
+            <button
+                class="close"
+                onclick="cerrar()"
+                aria-label="Cerrar ventana"
+            >
+                ×
+            </button>
+
+            <div id="modal-contenido"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- NOTIFICACIONES -->
+    <div id="toast" class="toast"></div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="app.js"></script>
+
+</body>
+</html>
+

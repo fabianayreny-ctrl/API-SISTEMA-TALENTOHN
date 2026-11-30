@@ -1,0 +1,1276 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel empresarial | TalentoHn</title>
+<link rel="stylesheet" href="styles.css">
+
+<style>
+:root{
+    --chocolate:#38291F;
+    --chocolate-light:#514034;
+    --mostaza:#E5AD36;
+    --mostaza-dark:#B77A16;
+    --crema:#FFF8E8;
+    --fondo:#F7F5F0;
+    --blanco:#FFFFFF;
+    --texto:#332A24;
+    --muted:#81766D;
+    --line:#EAE3D9;
+    --verde:#27845B;
+    --rojo:#B94A48;
+    --sombra:0 8px 25px rgba(56,41,31,.06);
+}
+
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    background:var(--fondo);
+    color:var(--texto);
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+button,input,select,textarea{font:inherit}
+
+button{cursor:pointer}
+
+.layout{
+    min-height:100vh;
+}
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    bottom:0;
+    width:250px;
+    padding:27px 18px;
+    background:var(--chocolate);
+    color:white;
+    display:flex;
+    flex-direction:column;
+    z-index:20;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:5px 10px 30px;
+}
+
+.brand-icon{
+    width:43px;
+    height:43px;
+    border-radius:13px;
+    display:grid;
+    place-items:center;
+    background:var(--mostaza);
+    color:var(--chocolate);
+    font-weight:900;
+    font-size:23px;
+}
+
+.brand-name{
+    font-size:21px;
+    font-weight:800;
+    letter-spacing:-.5px;
+    color:#FFFFFF;
+}
+
+.brand-name span{
+    color:#E5AD36;
+}
+
+.menu-label{
+    color:#C6B9AC;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1.5px;
+    padding:12px 12px;
+}
+
+.nav-menu{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+
+.nav-menu button{
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    border:0;
+    border-radius:10px;
+    padding:13px 14px;
+    background:transparent;
+    color:#E8DED4;
+    text-align:left;
+    font-size:13px;
+    font-weight:600;
+    transition:.2s;
+}
+
+.nav-menu button:hover{
+    background:rgba(255,255,255,.09);
+    color:white;
+}
+
+.nav-menu button.active{
+    background:var(--mostaza);
+    color:var(--chocolate);
+}
+
+.nav-icon{
+    width:22px;
+    text-align:center;
+    font-size:17px;
+}
+
+.sidebar-bottom{
+    margin-top:auto;
+    border-top:1px solid rgba(255,255,255,.15);
+    padding-top:18px;
+}
+
+.account-box{
+    padding:10px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:10px;
+}
+
+.account-avatar{
+    width:37px;
+    height:37px;
+    border-radius:50%;
+    background:var(--mostaza);
+    color:var(--chocolate);
+    display:grid;
+    place-items:center;
+    font-weight:800;
+}
+
+.account-info{
+    min-width:0;
+}
+
+.account-info strong{
+    display:block;
+    font-size:12px;
+}
+
+.account-info small{
+    display:block;
+    color:#C6B9AC;
+    font-size:10px;
+    margin-top:4px;
+    overflow-wrap:anywhere;
+}
+
+.logout{
+    width:100%;
+    border:1px solid rgba(255,255,255,.2);
+    background:transparent;
+    color:white;
+    border-radius:9px;
+    padding:11px;
+    font-size:12px;
+}
+
+.logout:hover{background:rgba(255,255,255,.1)}
+
+.main{
+    margin-left:250px;
+    min-height:100vh;
+}
+
+.topbar{
+    height:75px;
+    background:white;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 36px;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+.topbar-title{
+    font-size:13px;
+    color:var(--muted);
+}
+
+.topbar-title strong{
+    color:var(--chocolate);
+}
+
+.topbar-tag{
+    background:var(--crema);
+    color:var(--mostaza-dark);
+    border:1px solid #F0DDAF;
+    border-radius:30px;
+    padding:8px 14px;
+    font-size:11px;
+    font-weight:700;
+}
+
+.content{
+    max-width:1500px;
+    margin:auto;
+    padding:32px 36px 55px;
+}
+
+.pane{display:none}
+.pane.active{display:block}
+
+.page-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.page-heading h1{
+    margin:0;
+    color:var(--chocolate);
+    font-size:27px;
+    letter-spacing:-.7px;
+}
+
+.page-heading p{
+    color:var(--muted);
+    margin:8px 0 0;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.welcome{
+    background:var(--chocolate);
+    color:white;
+    border-radius:17px;
+    padding:29px 32px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    position:relative;
+    overflow:hidden;
+    margin-bottom:24px;
+}
+
+.welcome:after{
+    content:"";
+    position:absolute;
+    width:220px;
+    height:220px;
+    border:35px solid rgba(229,173,54,.12);
+    border-radius:50%;
+    right:80px;
+    top:-115px;
+}
+
+.welcome-content{position:relative;z-index:1}
+
+.welcome small{
+    color:var(--mostaza);
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    font-size:10px;
+}
+
+.welcome h1{
+    font-size:25px;
+    margin:10px 0 8px;
+}
+
+.welcome p{
+    margin:0;
+    color:#D9CEC4;
+    font-size:13px;
+}
+
+.logo-welcome{
+    width:83px;
+    height:83px;
+    object-fit:contain;
+    border-radius:14px;
+    padding:7px;
+    background:white;
+    position:relative;
+    z-index:2;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:16px;
+    margin-bottom:27px;
+}
+
+.stat-card{
+    background:white;
+    border:1px solid var(--line);
+    border-radius:13px;
+    padding:20px 21px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    min-width:0;
+    box-shadow:var(--sombra);
+}
+
+.stat-icon{
+    width:47px;
+    height:47px;
+    flex-shrink:0;
+    display:grid;
+    place-items:center;
+    border-radius:12px;
+    background:var(--crema);
+    color:var(--mostaza-dark);
+    font-size:21px;
+}
+
+.stat-info small{
+    color:var(--muted);
+    font-size:11px;
+    display:block;
+    margin-bottom:6px;
+}
+
+.stat-info strong{
+    display:block;
+    font-size:24px;
+    color:var(--chocolate);
+}
+
+.section-card{
+    background:white;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:23px;
+    margin-bottom:20px;
+    box-shadow:var(--sombra);
+}
+
+.section-card h2{
+    color:var(--chocolate);
+    font-size:16px;
+    margin:0 0 7px;
+}
+
+.section-description{
+    color:var(--muted);
+    font-size:12px;
+    margin:0 0 20px;
+}
+
+.quick-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+}
+
+.quick-card{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    width:100%;
+    padding:18px;
+    border:1px solid var(--line);
+    background:#FFFEFC;
+    border-radius:12px;
+    text-align:left;
+    transition:.2s;
+}
+
+.quick-card:hover{
+    border-color:var(--mostaza);
+    transform:translateY(-2px);
+    box-shadow:var(--sombra);
+}
+
+.quick-icon{
+    width:43px;
+    height:43px;
+    border-radius:11px;
+    background:var(--crema);
+    display:grid;
+    place-items:center;
+    font-size:19px;
+    flex-shrink:0;
+}
+
+.quick-card strong{
+    display:block;
+    color:var(--chocolate);
+    font-size:13px;
+    margin-bottom:5px;
+}
+
+.quick-card small{
+    display:block;
+    color:var(--muted);
+    font-size:11px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:17px;
+}
+
+.field{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    min-width:0;
+}
+
+.field.full{grid-column:1/-1}
+
+.field label{
+    font-size:12px;
+    font-weight:700;
+    color:var(--chocolate);
+}
+
+.field input,
+.field select,
+.field textarea,
+.filter-input{
+    width:100%;
+    padding:12px 13px;
+    border:1px solid var(--line);
+    border-radius:9px;
+    outline:none;
+    background:#FFFEFC;
+    color:var(--texto);
+    font-size:12px;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.filter-input:focus{
+    border-color:var(--mostaza);
+    box-shadow:0 0 0 3px rgba(229,173,54,.12);
+}
+
+.field textarea{
+    min-height:115px;
+    resize:vertical;
+    line-height:1.5;
+}
+
+.form-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    margin-top:22px;
+}
+
+.btn{
+    border:0;
+    border-radius:9px;
+    padding:12px 18px;
+    font-size:12px;
+    font-weight:700;
+    transition:.2s;
+}
+
+.btn-primary{
+    background:var(--mostaza);
+    color:var(--chocolate);
+}
+
+.btn-primary:hover{background:#D99D26}
+
+.btn-light{
+    background:var(--crema);
+    color:var(--chocolate);
+    border:1px solid #F0DDAF;
+}
+
+.btn-light:hover{background:#F8EBCB}
+
+.btn-dark{
+    background:var(--chocolate);
+    color:white;
+}
+
+.btn-dark:hover{background:var(--chocolate-light)}
+
+.logo-area{
+    display:flex;
+    align-items:center;
+    gap:17px;
+    padding:15px;
+    background:#FFFEFC;
+    border:1px dashed #D9CBB9;
+    border-radius:11px;
+}
+
+.logo-area img{
+    width:75px;
+    height:75px;
+    object-fit:contain;
+    border-radius:10px;
+    background:white;
+    border:1px solid var(--line);
+}
+
+.logo-area p{
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.5;
+}
+
+.toolbar{
+    display:flex;
+    gap:12px;
+    margin-bottom:18px;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.toolbar .filter-input{
+    flex:1;
+    min-width:190px;
+}
+
+.toolbar select{
+    width:auto;
+    min-width:180px;
+}
+
+.items-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:14px;
+}
+
+.item{
+    background:white;
+    border:1px solid var(--line);
+    border-radius:13px;
+    padding:21px 23px;
+    box-shadow:var(--sombra);
+    min-width:0;
+}
+
+.item h3{
+    color:var(--chocolate);
+    font-size:16px;
+    margin:9px 0;
+}
+
+.item p{
+    color:#70665D;
+    font-size:12px;
+    line-height:1.65;
+    margin:8px 0;
+    overflow-wrap:anywhere;
+}
+
+.item b{font-size:12px;color:var(--chocolate)}
+
+.status{
+    display:inline-block;
+    background:var(--crema);
+    color:var(--mostaza-dark);
+    border-radius:20px;
+    padding:6px 10px;
+    font-size:10px;
+    font-weight:800;
+}
+
+.item-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-top:15px;
+}
+
+.muted{
+    color:var(--muted);
+    font-size:11px;
+}
+
+.empty{
+    padding:35px 20px;
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+    background:white;
+    border:1px dashed #D9CBB9;
+    border-radius:12px;
+}
+
+.avatar{
+    width:65px;
+    height:65px;
+    object-fit:cover;
+    border-radius:50%;
+    border:3px solid var(--crema);
+    float:right;
+}
+
+.panel-card{
+    background:white;
+    border:1px solid var(--line);
+    border-radius:13px;
+    padding:23px;
+    margin-top:20px;
+    box-shadow:var(--sombra);
+    overflow:hidden;
+}
+
+.panel-card h2,.panel-card h3{
+    color:var(--chocolate);
+}
+
+.panel-card h3{
+    font-size:14px;
+    margin-top:24px;
+    padding-bottom:9px;
+    border-bottom:1px solid var(--line);
+}
+
+.panel-card p{
+    font-size:12px;
+    line-height:1.7;
+    color:#70665D;
+}
+
+.message{
+    position:fixed;
+    right:25px;
+    bottom:22px;
+    z-index:50;
+    max-width:420px;
+    padding:13px 18px;
+    border-radius:10px;
+    background:var(--chocolate);
+    color:white;
+    font-size:12px;
+    box-shadow:0 8px 25px rgba(0,0,0,.15);
+}
+
+.message:empty{display:none}
+
+@media(max-width:1050px){
+    .content{padding:27px 23px}
+    .topbar{padding:0 23px}
+    .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:760px){
+    .sidebar{
+        width:70px;
+        padding:20px 9px;
+    }
+
+    .brand{
+        justify-content:center;
+        padding:4px 0 25px;
+    }
+
+    .brand-name,
+    .menu-label,
+    .nav-text,
+    .account-info,
+    .logout-text{display:none}
+
+    .nav-menu button{
+        justify-content:center;
+        padding:14px 5px;
+    }
+
+    .nav-icon{font-size:19px}
+
+    .account-box{justify-content:center;padding:8px 0}
+
+    .main{margin-left:70px}
+
+    .topbar{height:65px;padding:0 15px}
+
+    .content{padding:22px 14px 40px}
+
+    .welcome{padding:23px 19px}
+    .welcome h1{font-size:20px}
+
+    .stats-grid{grid-template-columns:1fr 1fr;gap:9px}
+    .stat-card{padding:14px 11px;gap:9px}
+    .stat-icon{width:37px;height:37px;font-size:17px}
+    .stat-info strong{font-size:20px}
+    .stat-info small{font-size:10px}
+
+    .form-grid{grid-template-columns:1fr}
+    .field.full{grid-column:auto}
+    .quick-grid{grid-template-columns:1fr}
+    .page-heading h1{font-size:22px}
+    .section-card{padding:17px}
+    .item{padding:17px}
+}
+
+@media(max-width:420px){
+    .stats-grid{grid-template-columns:1fr}
+    .topbar-tag{font-size:9px;padding:7px 9px}
+    .welcome{align-items:flex-start}
+    .logo-welcome{width:60px;height:60px}
+}
+
+.modal-candidato{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    background:rgba(28,20,15,.72);
+    padding:25px;
+    align-items:center;
+    justify-content:center;
+}
+
+.modal-candidato.abierto{
+    display:flex;
+}
+
+.modal-contenido{
+    background:#FFFDF9;
+    width:min(760px,100%);
+    max-height:88vh;
+    overflow-y:auto;
+    border-radius:17px;
+    box-shadow:0 20px 70px rgba(0,0,0,.28);
+    animation:modalEntrada .2s ease;
+}
+
+@keyframes modalEntrada{
+    from{opacity:0;transform:translateY(15px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.modal-encabezado{
+    position:sticky;
+    top:0;
+    z-index:2;
+    background:#38291F;
+    color:white;
+    padding:22px 25px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+}
+
+.modal-encabezado small{
+    color:#E5AD36;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1.3px;
+}
+
+.modal-encabezado h2{
+    color:white;
+    font-size:19px;
+    margin:7px 0 0;
+}
+
+.modal-cerrar{
+    border:0;
+    background:rgba(255,255,255,.13);
+    color:white;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    font-size:26px;
+    flex-shrink:0;
+}
+
+.modal-cerrar:hover{
+    background:#E5AD36;
+    color:#38291F;
+}
+
+.modal-cuerpo{
+    padding:25px;
+}
+
+.modal-cuerpo .panel-card{
+    margin:0;
+    padding:0;
+    border:0;
+    box-shadow:none;
+}
+
+body.modal-abierto{
+    overflow:hidden;
+}
+
+@media(max-width:600px){
+    .modal-candidato{padding:10px}
+    .modal-contenido{max-height:94vh}
+    .modal-cuerpo{padding:17px}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">T</div>
+        <div class="brand-name">Talento<span>Hn</span></div>
+    </div>
+
+    <div class="menu-label">MENÚ PRINCIPAL</div>
+
+    <nav class="nav-menu">
+        <button class="active" type="button" data-tab="panel">
+            <span class="nav-icon">▦</span>
+            <span class="nav-text">Panel principal</span>
+        </button>
+
+        <button type="button" data-tab="perfil">
+            <span class="nav-icon">◉</span>
+            <span class="nav-text">Perfil empresarial</span>
+        </button>
+
+        <button type="button" data-tab="publicar">
+            <span class="nav-icon">＋</span>
+            <span class="nav-text">Publicar vacante</span>
+        </button>
+
+        <button type="button" data-tab="vacantes">
+            <span class="nav-icon">▤</span>
+            <span class="nav-text">Mis vacantes</span>
+        </button>
+
+        <button type="button" data-tab="postulaciones">
+            <span class="nav-icon">♙</span>
+            <span class="nav-text">Postulaciones</span>
+        </button>
+
+        <button type="button" data-tab="buscar">
+            <span class="nav-icon">⌕</span>
+            <span class="nav-text">Buscar candidatos</span>
+        </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="account-box">
+            <div class="account-avatar">E</div>
+            <div class="account-info">
+                <strong>Cuenta empresarial</strong>
+                <small id="empresa-correo">Cargando...</small>
+            </div>
+        </div>
+
+        <button class="logout" type="button" onclick="salir()">
+            ↪ <span class="logout-text">Cerrar sesión</span>
+        </button>
+    </div>
+
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <div class="topbar-title">
+            TalentoHn / <strong>Espacio empresarial</strong>
+        </div>
+        <div class="topbar-tag">PANEL DE EMPRESA</div>
+    </header>
+
+    <div class="content">
+
+        <!-- PANEL PRINCIPAL -->
+        <section class="pane active" id="panel">
+
+            <div class="welcome">
+                <div class="welcome-content">
+                    <small>ESPACIO EMPRESARIAL</small>
+                    <h1 id="saludo">Bienvenida a TalentoHn</h1>
+                    <p>Encuentra talento, administra tus oportunidades y conecta con profesionales.</p>
+                </div>
+
+                <img id="logo-preview" class="logo-welcome" alt="Logo de la empresa" style="display:none">
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">▤</div>
+                    <div class="stat-info">
+                        <small>Vacantes publicadas</small>
+                        <strong id="num-vacantes">0</strong>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">♙</div>
+                    <div class="stat-info">
+                        <small>Postulaciones recibidas</small>
+                        <strong id="num-postulaciones">0</strong>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">⌕</div>
+                    <div class="stat-info">
+                        <small>Candidatos encontrados</small>
+                        <strong id="num-candidatos">0</strong>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">◷</div>
+                    <div class="stat-info">
+                        <small>En revisión</small>
+                        <strong id="num-revision">0</strong>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">★</div>
+                    <div class="stat-info">
+                        <small>Preseleccionados</small>
+                        <strong id="num-preseleccionados">0</strong>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✓</div>
+                    <div class="stat-info">
+                        <small>Contratados</small>
+                        <strong id="num-contratados">0</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="section-card">
+                <h2>Accesos rápidos</h2>
+                <p class="section-description">Administra las actividades principales de tu empresa.</p>
+
+                <div class="quick-grid">
+
+                    <button class="quick-card" type="button" data-tab="publicar">
+                        <span class="quick-icon">＋</span>
+                        <span>
+                            <strong>Publicar una vacante</strong>
+                            <small>Crea nuevas oportunidades laborales.</small>
+                        </span>
+                    </button>
+
+                    <button class="quick-card" type="button" data-tab="postulaciones">
+                        <span class="quick-icon">♙</span>
+                        <span>
+                            <strong>Revisar postulaciones</strong>
+                            <small>Consulta las personas interesadas.</small>
+                        </span>
+                    </button>
+
+                    <button class="quick-card" type="button" data-tab="buscar">
+                        <span class="quick-icon">⌕</span>
+                        <span>
+                            <strong>Buscar talento</strong>
+                            <small>Encuentra perfiles profesionales.</small>
+                        </span>
+                    </button>
+
+                    <button class="quick-card" type="button" data-tab="perfil">
+                        <span class="quick-icon">◉</span>
+                        <span>
+                            <strong>Actualizar empresa</strong>
+                            <small>Mantén actualizada tu información.</small>
+                        </span>
+                    </button>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- PERFIL EMPRESARIAL -->
+        <section class="pane" id="perfil">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Perfil empresarial</h1>
+                    <p>Administra la información y presentación de tu empresa.</p>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2>Información de la empresa</h2>
+                <p class="section-description">Los datos de tu empresa ayudarán a los candidatos a conocerte.</p>
+
+                <form id="form-empresa">
+
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label>Nombre de la empresa</label>
+                            <input type="text" name="nombre" required maxlength="150">
+                        </div>
+
+                        <div class="field">
+                            <label>Sector empresarial</label>
+                            <input type="text" name="sector" placeholder="Ej. Tecnología, comercio, educación">
+                        </div>
+
+                        <div class="field">
+                            <label>Teléfono</label>
+                            <input type="text" name="telefono">
+                        </div>
+
+                        <div class="field">
+                            <label>Sitio web</label>
+                            <input type="url" name="sitio_web" placeholder="https://">
+                        </div>
+
+                        <div class="field full">
+                            <label>Dirección</label>
+                            <input type="text" name="direccion">
+                        </div>
+
+                        <div class="field full">
+                            <label>Descripción de la empresa</label>
+                            <textarea name="descripcion" placeholder="Cuéntales a los candidatos sobre tu empresa..."></textarea>
+                        </div>
+
+                        <div class="field full">
+                            <label>Logo empresarial</label>
+
+                            <div class="logo-area">
+                                <img id="logo-preview" alt="Logo de la empresa" style="display:none">
+                                <div>
+                                    <input type="file" id="logo-file" accept="image/png,image/jpeg,image/webp">
+                                    <p>Formatos permitidos: PNG, JPG y WEBP. Tamaño máximo: 5 MB.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit">Guardar perfil empresarial</button>
+                    </div>
+
+                </form>
+            </div>
+
+        </section>
+
+        <!-- PUBLICAR VACANTE -->
+        <section class="pane" id="publicar">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Publicar vacante</h1>
+                    <p>Presenta una nueva oportunidad laboral a los profesionales.</p>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2>Información de la oportunidad</h2>
+                <p class="section-description">Completa los datos de la vacante que deseas publicar.</p>
+
+                <form id="form-vacante">
+
+                    <div class="form-grid">
+
+                        <div class="field full">
+                            <label>Título del puesto</label>
+                            <input type="text" name="titulo" required placeholder="Ej. Administrador de empresas">
+                        </div>
+
+                        <div class="field">
+                            <label>Ubicación</label>
+                            <input type="text" name="ubicacion" required placeholder="Ej. Tegucigalpa">
+                        </div>
+
+                        <div class="field">
+                            <label>Modalidad</label>
+                            <select name="modalidad" required>
+                                <option value="">Seleccionar modalidad</option>
+                                <option value="Presencial">Presencial</option>
+                                <option value="Remoto">Remoto</option>
+                                <option value="Híbrido">Híbrido</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>Tipo de empleo</label>
+                            <select name="tipo_empleo" required>
+                                <option value="">Seleccionar tipo</option>
+                                <option value="Tiempo completo">Tiempo completo</option>
+                                <option value="Medio tiempo">Medio tiempo</option>
+                                <option value="Temporal">Temporal</option>
+                                <option value="Prácticas">Prácticas</option>
+                                <option value="Por contrato">Por contrato</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>Salario mínimo (L)</label>
+                            <input type="number" name="salario_min" min="0" step="0.01">
+                        </div>
+
+                        <div class="field">
+                            <label>Salario máximo (L)</label>
+                            <input type="number" name="salario_max" min="0" step="0.01">
+                        </div>
+
+                        <div class="field">
+                            <label>Fecha de cierre</label>
+                            <input type="date" name="fecha_cierre">
+                        </div>
+
+                        <div class="field full">
+                            <label>Descripción del puesto</label>
+                            <textarea name="descripcion" required placeholder="Describe las responsabilidades y funciones del puesto..."></textarea>
+                        </div>
+
+                        <div class="field full">
+                            <label>Requisitos</label>
+                            <textarea name="requisitos" placeholder="Indica los requisitos y conocimientos necesarios..."></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit">Publicar vacante</button>
+                    </div>
+
+                </form>
+            </div>
+
+        </section>
+
+        <!-- MIS VACANTES -->
+        <section class="pane" id="vacantes">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Mis vacantes</h1>
+                    <p>Consulta y administra las oportunidades publicadas por tu empresa.</p>
+                </div>
+
+                <button class="btn btn-primary" type="button" data-tab="publicar">＋ Nueva vacante</button>
+            </div>
+
+            <div class="toolbar">
+                <input class="filter-input" id="filtro-vacante" type="search" placeholder="Buscar por puesto o ubicación...">
+
+                <select class="filter-input" id="estado-vacante-filtro">
+                    <option value="">Todos los estados</option>
+                    <option value="activa">Activas</option>
+                    <option value="cerrada">Cerradas</option>
+                    <option value="vencida">Vencidas</option>
+                    <option value="inactiva">Inactivas</option>
+                </select>
+            </div>
+
+            <div class="items-grid" id="lista-vacantes">
+                <div class="empty">Cargando vacantes...</div>
+            </div>
+
+        </section>
+
+        <!-- POSTULACIONES -->
+        <section class="pane" id="postulaciones">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Postulaciones recibidas</h1>
+                    <p>Revisa los perfiles y actualiza el proceso de selección.</p>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <input class="filter-input" id="filtro-postulacion" type="search" placeholder="Buscar por nombre o puesto...">
+
+                <select class="filter-input" id="filtro-estado-postulacion">
+                    <option value="">Todos los estados</option>
+                    <option value="recibida">Recibidas</option>
+                    <option value="en_revision">En revisión</option>
+                    <option value="preseleccionada">Preseleccionadas</option>
+                    <option value="rechazada">No seleccionadas</option>
+                    <option value="contratada">Contratadas</option>
+                </select>
+            </div>
+
+            <div class="items-grid" id="lista-postulaciones">
+                <div class="empty">Cargando postulaciones...</div>
+            </div>
+
+        </section>
+
+        <!-- BUSCAR CANDIDATOS -->
+        <section class="pane" id="buscar">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Buscar candidatos</h1>
+                    <p>Descubre profesionales y consulta sus currículums.</p>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2>Encuentra el talento que necesitas</h2>
+                <p class="section-description">Busca candidatos por nombre, experiencia o habilidades.</p>
+
+                <div class="toolbar">
+                    <input class="filter-input" id="q-candidato" type="search" placeholder="Ej. Cajera, administrador, programador...">
+
+                    <button class="btn btn-primary" type="button" onclick="buscarCandidatos()">Buscar candidatos</button>
+                </div>
+
+                <div class="items-grid" id="lista-candidatos">
+                    <div class="empty">Realiza una búsqueda para consultar candidatos.</div>
+                </div>
+            </div>
+<div id="modal-candidato" class="modal-candidato" aria-hidden="true">
+    <div class="modal-contenido" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+        <div class="modal-encabezado">
+            <div>
+                <small>PERFIL PROFESIONAL</small>
+                <h2 id="modal-titulo">Currículum del candidato</h2>
+            </div>
+            <button type="button" class="modal-cerrar" onclick="cerrarCandidato()" aria-label="Cerrar">×</button>
+        </div>
+
+        <div id="detalle-candidato" class="modal-cuerpo"></div>
+    </div>
+</div>
+
+        </section>
+
+    </div>
+
+</main>
+</div>
+
+<div id="mensaje" class="message" role="status" aria-live="polite"></div>
+
+<script src="empresa.js"></script>
+
+</body>
+</html>

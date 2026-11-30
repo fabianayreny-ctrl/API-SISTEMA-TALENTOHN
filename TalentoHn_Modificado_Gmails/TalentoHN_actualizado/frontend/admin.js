@@ -1,0 +1,23 @@
+const API_ADMIN = "http://127.0.0.1:8000";
+const adminToken = localStorage.getItem("th_token") || "";
+let tabActual = "candidatos";
+let datosAdmin = {};
+const headersAdmin = {"Authorization": "Bearer " + adminToken};
+
+function avisoAdmin(m){const e=document.getElementById("toast");e.textContent=m;e.style.display="block";setTimeout(()=>e.style.display="none",3500)}
+function seguro(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function apiAdmin(path,options={}){const r=await fetch(API_ADMIN+path,{...options,headers:{...headersAdmin,...(options.headers||{})}});const j=await r.json().catch(()=>({detail:"Respuesta no válida del servidor"}));if(!r.ok)throw Error(j.detail||"No se pudo completar la operación");return j}
+async function iniciarAdmin(){if(!adminToken){location.href="index.html";return}try{const yo=await apiAdmin("/auth/yo");if(yo.rol!=="admin")throw Error("Esta cuenta no tiene permisos de administrador.");document.getElementById("admin-email").textContent=yo.correo;await cargarTodo()}catch(e){document.getElementById("admin-error").innerHTML=`<div class="admin-error">${seguro(e.message)} <a href="index.html">Volver al inicio</a></div>`}}
+async function cargarTodo(){try{const [resumen,candidatos,empresas,usuarios,vacantes]=await Promise.all([apiAdmin("/admin/resumen"),apiAdmin("/admin/candidatos"),apiAdmin("/admin/empresas"),apiAdmin("/admin/usuarios"),apiAdmin("/admin/vacantes")]);datosAdmin={candidatos,empresas,usuarios,vacantes};document.getElementById("admin-stats").innerHTML=Object.entries(resumen).map(([k,v])=>`<article class="admin-stat"><strong>${v}</strong><span>${seguro(k.replace("postulaciones","postulaciones").replace("usuarios","usuarios").replace("candidatos","candidatos").replace("empresas","empresas").replace("vacantes","vacantes"))}</span></article>`).join("");renderTab()}catch(e){document.getElementById("admin-error").innerHTML=`<div class="admin-error">${seguro(e.message)}</div>`}}
+function cambiarTab(tab,btn){tabActual=tab;document.querySelectorAll(".admin-tabs button").forEach(x=>x.classList.remove("active"));btn.classList.add("active");renderTab()}
+function renderTab(){const rows=datosAdmin[tabActual]||[];let heads=[],body=[];
+if(tabActual==="candidatos"){heads=["Candidato","Correo","Teléfono","Postulaciones","Estado","Acciones"];body=rows.map(x=>[`${seguro(x.nombres)} ${seguro(x.apellidos)}`,seguro(x.correo),seguro(x.telefono||"—"),x.total_postulaciones,x.activo?"Activo":"Inactivo",`<button class="admin-action" onclick="eliminarUsuario(${x.usuario_id})">Eliminar</button>`])}
+if(tabActual==="empresas"){heads=["Empresa","Sector","Correo","Vacantes","Estado","Acciones"];body=rows.map(x=>[seguro(x.nombre),seguro(x.sector||"—"),seguro(x.correo||"—"),x.total_vacantes,x.activo===0?"Inactiva":"Activa",`<button class="admin-action" onclick="eliminarEmpresa(${x.empresa_id})">Eliminar</button>`])}
+if(tabActual==="usuarios"){heads=["Correo","Rol","Verificado","Estado","Acciones"];body=rows.map(x=>[seguro(x.correo),seguro(x.rol),x.correo_verificado?"Sí":"No",x.activo?"Activo":"Inactivo",x.rol==="admin"?"—":`<button class="admin-action" onclick="eliminarUsuario(${x.usuario_id})">Eliminar</button>`])}
+if(tabActual==="vacantes"){heads=["Vacante","Empresa","Salario","Postulaciones","Estado"];body=rows.map(x=>[seguro(x.titulo),seguro(x.empresa_nombre),salario(x.salario_min,x.salario_max),x.total_postulaciones,seguro(x.estado)])}
+const tabla=document.getElementById("admin-tabla");if(!body.length){tabla.innerHTML='<p class="admin-empty">Todavía no hay registros en esta sección.</p>';return}tabla.innerHTML=`<table class="admin-table"><thead><tr>${heads.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${body.map(row=>`<tr>${row.map(cell=>`<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table>`}
+function salario(min,max){if(min==null&&max==null)return"No especificado";const f=n=>"L "+Number(n).toLocaleString("es-HN");if(min!=null&&max!=null)return `${f(min)} - ${f(max)}`;return min!=null?`Desde ${f(min)}`:`Hasta ${f(max)}`}
+async function eliminarUsuario(id){if(!confirm("¿Seguro que deseas eliminar esta cuenta? Esta acción no se puede deshacer."))return;try{const r=await apiAdmin(`/admin/usuarios/${id}`,{method:"DELETE"});avisoAdmin(r.mensaje);await cargarTodo()}catch(e){avisoAdmin(e.message)}}
+async function eliminarEmpresa(id){if(!confirm("¿Eliminar esta empresa, su cuenta, sus vacantes y las postulaciones relacionadas?"))return;try{const r=await apiAdmin(`/admin/empresas/${id}`,{method:"DELETE"});avisoAdmin(r.mensaje);await cargarTodo()}catch(e){avisoAdmin(e.message)}}
+function salirAdmin(){localStorage.removeItem("th_token");location.href="index.html"}
+iniciarAdmin();

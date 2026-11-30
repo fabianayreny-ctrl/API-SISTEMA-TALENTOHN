@@ -1,0 +1,1401 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mi espacio profesional | TalentoHn</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        :root {
+            --mostaza: #E5AD36;
+            --mostaza-oscuro: #B77A16;
+            --mostaza-claro: #F5D88A;
+            --chocolate: #38291F;
+            --chocolate-claro: #594332;
+            --crema: #FFF8E8;
+            --fondo: #FFFCF5;
+            --blanco: #FFFFFF;
+            --muted: #827568;
+            --line: #EDE3D2;
+            --sombra: 0 7px 25px rgba(56,41,31,.055);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--fondo);
+            color: var(--chocolate);
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        button, input, textarea, select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* BARRA SUPERIOR */
+        .topbar {
+            min-height: 76px;
+            padding: 12px 35px;
+            background: var(--blanco);
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--chocolate);
+            font-size: 21px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: var(--mostaza);
+            font-weight: 900;
+        }
+
+        .accent {
+            color: var(--mostaza-oscuro);
+        }
+
+        .topbar-derecha {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        #candidato-correo {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* BOTONES */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 11px 17px;
+            border-radius: 10px;
+            font-weight: 750;
+            text-decoration: none;
+            border: 1px solid transparent;
+            transition: .2s ease;
+        }
+
+        .btn-primary {
+            background: var(--mostaza);
+            border-color: var(--mostaza);
+            color: var(--chocolate);
+        }
+
+        .btn-primary:hover {
+            background: var(--mostaza-oscuro);
+            border-color: var(--mostaza-oscuro);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-light {
+            background: var(--crema);
+            color: var(--chocolate);
+            border-color: var(--line);
+        }
+
+        .btn-light:hover {
+            background: var(--mostaza-claro);
+        }
+
+        /* ESTRUCTURA */
+        .panel {
+            max-width: 1550px;
+            margin: 28px auto;
+            padding: 0 28px;
+            display: grid;
+            grid-template-columns: 245px minmax(0,1fr);
+            gap: 23px;
+            align-items: start;
+        }
+
+        /* ENCABEZADO */
+        .panel-head {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 28px 32px;
+            background: linear-gradient(110deg,#FFF3D5,#FFFFFF);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+        }
+
+        .eyebrow {
+            color: var(--mostaza-oscuro);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .panel-head h1 {
+            margin: 8px 0;
+            font-size: 29px;
+        }
+
+        .panel-head p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .avatar {
+            width: 105px;
+            height: 105px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--crema);
+            border: 4px solid white;
+            outline: 2px solid var(--mostaza);
+            box-shadow: var(--sombra);
+            cursor: pointer;
+        }
+
+        /* MENÚ LATERAL */
+        .tabs {
+            grid-column: 1;
+            grid-row: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding: 17px 12px;
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            box-shadow: var(--sombra);
+            position: sticky;
+            top: 100px;
+        }
+
+        .tabs button {
+            width: 100%;
+            text-align: left;
+            border: 0;
+            padding: 14px;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .tabs button:hover {
+            background: var(--crema);
+            color: var(--chocolate);
+        }
+
+        .tabs button.active {
+            background: var(--mostaza);
+            color: var(--chocolate);
+        }
+
+        .btn-perfil {
+            margin-top: 13px;
+            border-top: 1px solid var(--line) !important;
+            padding-top: 20px !important;
+        }
+
+        /* NUEVOS ELEMENTOS DEL MENÚ LATERAL */
+        .sidebar-separador {
+            width: 100%;
+            height: 1px;
+            background: var(--line);
+            margin: 10px 0;
+            flex-shrink: 0;
+        }
+
+        .sidebar-titulo {
+            color: var(--mostaza-oscuro);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            padding: 5px 8px;
+        }
+
+        .sidebar-progreso {
+            padding: 9px 8px;
+        }
+
+        .sidebar-progreso-cabecera {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .sidebar-progreso-cabecera strong {
+            color: var(--mostaza-oscuro);
+        }
+
+        .sidebar-barra {
+            width: 100%;
+            height: 8px;
+            margin: 10px 0;
+            background: var(--crema);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .sidebar-barra-valor {
+            width: 0%;
+            height: 100%;
+            background: var(--mostaza);
+            border-radius: 20px;
+            transition: width .35s ease;
+        }
+
+        .sidebar-progreso small,
+        .sidebar-inferior small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .tabs .sidebar-atajos button {
+            padding: 9px 10px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .sidebar-atajos {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .sidebar-inferior {
+            margin-top: auto;
+            padding-top: 8px;
+        }
+
+        .tabs button.sidebar-descargar {
+            margin: 8px 0;
+            padding: 11px;
+            text-align: center;
+            background: var(--crema);
+            color: var(--chocolate);
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            font-size: 12px;
+        }
+
+        .tabs button.sidebar-descargar:hover {
+            background: var(--mostaza-claro);
+        }
+
+        /* SECCIONES */
+        .pane {
+            display: none;
+            grid-column: 2;
+            grid-row: 2;
+            min-width: 0;
+        }
+
+        .pane.active {
+            display: block;
+        }
+
+        .panel-card {
+            padding: 27px;
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            box-shadow: var(--sombra);
+            margin-bottom: 20px;
+        }
+
+        .panel-card h2 {
+            margin-top: 0;
+            color: var(--chocolate);
+            font-size: 21px;
+        }
+
+        .panel-card h3 {
+            color: var(--chocolate);
+            font-size: 16px;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        /* INICIO */
+        .bienvenida-candidato {
+            padding: 33px;
+            background: linear-gradient(115deg,#FFF3D5,#FFFFFF);
+        }
+
+        .bienvenida-candidato h2 {
+            font-size: 27px;
+            margin: 12px 0;
+        }
+
+        .bienvenida-candidato p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .inicio-acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .panel-grid,
+        .items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .item {
+            padding: 19px;
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            box-shadow: var(--sombra);
+        }
+
+        .tarjeta-inicio {
+            min-height: 130px;
+        }
+
+        .tarjeta-inicio span {
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .tarjeta-inicio h2 {
+            color: var(--mostaza-oscuro);
+            font-size: 30px;
+            margin: 12px 0 5px;
+        }
+
+        /* FORMULARIOS */
+        .form {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 17px;
+        }
+
+        .form label {
+            font-size: 12px;
+            font-weight: 750;
+            color: var(--chocolate-claro);
+        }
+
+        .form input,
+        .form textarea,
+        .form select,
+        .filter input {
+            display: block;
+            width: 100%;
+            min-height: 44px;
+            padding: 12px 14px;
+            margin-top: 7px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--fondo);
+            color: var(--chocolate);
+        }
+
+        .form textarea {
+            min-height: 105px;
+            resize: vertical;
+        }
+
+        .form input:focus,
+        .form textarea:focus,
+        .form select:focus,
+        .filter input:focus {
+            outline: none;
+            border-color: var(--mostaza);
+            box-shadow: 0 0 0 4px rgba(229,173,54,.13);
+        }
+
+        .wide {
+            grid-column: 1 / -1;
+        }
+
+        /* FOTOGRAFÍA */
+        .foto-contenedor {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+            background: var(--fondo);
+            border: 1px dashed #DCC9A9;
+            border-radius: 14px;
+        }
+
+        .foto-info {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .foto-info p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .foto-botones {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        /* BUSCADOR */
+        .filter {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .filter input {
+            flex: 1;
+            margin: 0;
+        }
+
+        /* VACANTES */
+        .vacante-card {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            padding: 21px;
+            box-shadow: var(--sombra);
+        }
+
+        .vacante-card h3 {
+            margin-top: 15px;
+        }
+
+        .vacante-resumen {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .vacante-etiquetas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .vacante-etiquetas span {
+            background: var(--crema);
+            color: var(--chocolate-claro);
+            border-radius: 20px;
+            padding: 6px 10px;
+            font-size: 11px;
+        }
+
+        .empresa-enlace {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 0;
+            background: transparent;
+            padding: 0;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .empresa-logo {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            border-radius: 10px;
+            background: var(--crema);
+            padding: 5px;
+        }
+
+        .empresa-nombre {
+            color: var(--chocolate);
+            font-weight: 800;
+        }
+
+        /* DIRECTORIO DE EMPRESAS */
+        .lista-empresas {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .empresa-fila {
+            display: grid;
+            grid-template-columns: 75px minmax(0,1fr) auto;
+            align-items: center;
+            gap: 20px;
+            padding: 21px;
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            transition: .2s;
+        }
+
+        .empresa-fila:hover {
+            border-color: var(--mostaza);
+            box-shadow: var(--sombra);
+        }
+
+        .empresa-fila-logo {
+            width: 68px;
+            height: 68px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: var(--crema);
+            padding: 5px;
+        }
+
+        .empresa-fila-info h3 {
+            margin: 0 0 8px;
+        }
+
+        .empresa-fila-info p {
+            margin: 5px 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .empresa-fila-accion {
+            white-space: nowrap;
+        }
+
+        /* MODALES */
+        .modal-detalle {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 22px;
+            background: rgba(38,29,22,.58);
+        }
+
+        .modal-contenido {
+            position: relative;
+            width: min(760px,100%);
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            box-shadow: 0 25px 70px rgba(56,41,31,.2);
+        }
+
+        .modal-cerrar {
+            position: sticky;
+            float: right;
+            top: 0;
+            z-index: 2;
+            width: 37px;
+            height: 37px;
+            border: 0;
+            border-radius: 10px;
+            background: var(--crema);
+            color: var(--chocolate);
+            font-size: 24px;
+        }
+
+        .modal-cerrar:hover {
+            background: var(--mostaza);
+        }
+
+        .modal-seccion {
+            margin: 22px 0;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .modal-texto {
+            line-height: 1.7;
+            white-space: pre-line;
+            color: var(--muted);
+        }
+
+        .empresa-portada {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            margin: 20px 0;
+        }
+
+        /* MODAL CV */
+        .modal-cv {
+            z-index: 300;
+        }
+
+        .modal-cv-contenido {
+            width: min(920px,100%);
+        }
+
+        .cv-modal-encabezado {
+            padding-right: 35px;
+        }
+
+        .cv-modal-encabezado h2 {
+            margin: 10px 0;
+        }
+
+        .cv-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 22px 0;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .cv-tabs button {
+            padding: 10px 13px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: var(--crema);
+            color: var(--chocolate);
+            font-weight: 700;
+        }
+
+        .cv-tabs button.active {
+            background: var(--mostaza);
+            border-color: var(--mostaza);
+        }
+
+        /* MENSAJES */
+        #mensaje {
+            grid-column: 2;
+            margin: 0;
+            padding: 12px 15px;
+            color: var(--chocolate-claro);
+            font-weight: 600;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:900px) {
+            .panel {
+                grid-template-columns: 190px minmax(0,1fr);
+                gap: 15px;
+                padding: 0 15px;
+            }
+        }
+
+        @media(max-width:650px) {
+            .topbar {
+                padding: 12px 15px;
+                flex-wrap: wrap;
+            }
+
+            .topbar-derecha {
+                flex-wrap: wrap;
+            }
+
+            .panel {
+                display: flex;
+                flex-direction: column;
+                padding: 0 13px;
+                margin: 18px auto;
+            }
+
+            .panel-head,
+            .tabs,
+            .pane,
+            #mensaje {
+                width: 100%;
+            }
+
+            .panel-head {
+                padding: 19px;
+            }
+
+            .panel-head h1 {
+                font-size: 23px;
+            }
+
+            .avatar {
+                width: 78px;
+                height: 78px;
+            }
+
+            .tabs {
+                position: static;
+                flex-direction: row;
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                padding: 9px;
+            }
+
+            .tabs button {
+                width: auto;
+                flex: 0 0 auto;
+                white-space: nowrap;
+                padding: 11px;
+            }
+
+            .btn-perfil {
+                margin-top: 0;
+                border-top: 0 !important;
+                padding-top: 11px !important;
+            }
+
+            .sidebar-separador,
+            .sidebar-titulo,
+            .sidebar-progreso,
+            .sidebar-atajos,
+            .sidebar-inferior {
+                display: none;
+            }
+
+            .form {
+                grid-template-columns: 1fr;
+            }
+
+            .wide {
+                grid-column: auto;
+            }
+
+            .filter {
+                flex-direction: column;
+            }
+
+            .empresa-fila {
+                grid-template-columns: 55px minmax(0,1fr);
+                gap: 12px;
+            }
+
+            .empresa-fila-logo {
+                width: 52px;
+                height: 52px;
+            }
+
+            .empresa-fila-accion {
+                grid-column: 1 / -1;
+            }
+
+            .modal-detalle {
+                padding: 9px;
+            }
+
+            .modal-contenido {
+                padding: 20px;
+            }
+
+            .inicio-acciones {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a class="brand" href="index.html">
+        <span class="brand-mark">TH</span>
+        <span>Talento<span class="accent">Hn</span></span>
+    </a>
+
+    <div class="topbar-derecha">
+        <span id="candidato-correo"></span>
+        <button class="btn btn-light" onclick="salir()">
+            Cerrar sesión
+        </button>
+    </div>
+</header>
+
+<main class="panel">
+
+    <!-- ENCABEZADO -->
+    <div class="panel-head">
+        <div>
+            <span class="eyebrow">MI ESPACIO PROFESIONAL</span>
+            <h1 id="saludo">Bienvenido a TalentoHn</h1>
+            <p>Conecta con empresas y encuentra nuevas oportunidades.</p>
+        </div>
+
+        <img
+            id="foto-preview"
+            class="avatar"
+            alt="Mi fotografía"
+            title="Abrir mi perfil"
+            onclick="abrirEditorCV()"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110' viewBox='0 0 110 110'%3E%3Crect width='110' height='110' rx='55' fill='%23eee5dc'/%3E%3Ccircle cx='55' cy='40' r='20' fill='%23b9a18c'/%3E%3Cpath d='M18 105c3-27 18-39 37-39s34 12 37 39' fill='%23b9a18c'/%3E%3C/svg%3E"
+        >
+    </div>
+
+    <!-- MENÚ LATERAL -->
+    <nav class="tabs">
+
+        <button class="active" data-tab="inicio">⌂ &nbsp; Inicio</button>
+        <button data-tab="vacantes">▤ &nbsp; Buscar vacantes</button>
+        <button data-tab="empresas">▣ &nbsp; Explorar empresas</button>
+        <button data-tab="postulaciones">◷ &nbsp; Mis postulaciones</button>
+
+        <button type="button" class="btn-perfil" onclick="abrirEditorCV()">
+            👤 &nbsp; Mi perfil / Editar CV
+        </button>
+
+        <div class="sidebar-separador"></div>
+
+        <div class="sidebar-titulo">MI PERFIL PROFESIONAL</div>
+
+        <div class="sidebar-progreso">
+            <div class="sidebar-progreso-cabecera">
+                <span>Perfil completado</span>
+                <strong id="sidebar-porcentaje">0%</strong>
+            </div>
+
+            <div class="sidebar-barra">
+                <div
+                    id="sidebar-barra-valor"
+                    class="sidebar-barra-valor"
+                ></div>
+            </div>
+
+            <small id="sidebar-progreso-texto">
+                Completa tus datos para fortalecer tu perfil.
+            </small>
+        </div>
+
+        <div class="sidebar-separador"></div>
+
+        <div class="sidebar-titulo">ACCESOS RÁPIDOS</div>
+
+        <div class="sidebar-atajos">
+            <button
+                type="button"
+                onclick="abrirEditorCV('experiencia')"
+            >
+                ＋ Agregar experiencia
+            </button>
+
+            <button
+                type="button"
+                onclick="abrirEditorCV('formacion')"
+            >
+                ＋ Agregar formación
+            </button>
+
+            <button
+                type="button"
+                onclick="abrirEditorCV('habilidades')"
+            >
+                ＋ Agregar habilidades
+            </button>
+        </div>
+
+        <div class="sidebar-inferior">
+            <div class="sidebar-separador"></div>
+
+            <div class="sidebar-titulo">MI CURRÍCULUM</div>
+
+            <button
+                type="button"
+                class="sidebar-descargar"
+                onclick="descargarCV()"
+            >
+                ↓ &nbsp; Descargar CV PDF
+            </button>
+
+            <small id="sidebar-visibilidad">
+                Visibilidad: no configurada
+            </small>
+        </div>
+
+    </nav>
+
+    <!-- INICIO -->
+    <section id="inicio" class="pane active">
+
+        <div class="panel-card bienvenida-candidato">
+            <span class="eyebrow">TU FUTURO PROFESIONAL</span>
+            <h2>Encuentra tu próxima oportunidad</h2>
+
+            <p>
+                Explora vacantes, conoce empresas y mantén actualizado
+                tu currículum para que las organizaciones puedan conocer
+                tus capacidades.
+            </p>
+
+            <div class="inicio-acciones">
+                <button class="btn btn-primary" onclick="abrirEditorCV()">
+                    Completar o editar mi CV
+                </button>
+
+                <button class="btn btn-light" onclick="irASeccion('vacantes')">
+                    Explorar vacantes
+                </button>
+            </div>
+        </div>
+
+        <div class="panel-grid">
+            <article class="item tarjeta-inicio">
+                <span>Postulaciones enviadas</span>
+                <h2 id="inicio-postulaciones">0</h2>
+                <small class="muted">Solicitudes enviadas</small>
+            </article>
+
+            <article class="item tarjeta-inicio">
+                <span>Empresas que vieron tu CV</span>
+                <h2 id="inicio-vistas">0</h2>
+                <small class="muted">Consultas profesionales</small>
+            </article>
+
+            <article class="item tarjeta-inicio">
+                <span>Procesos en curso</span>
+                <h2 id="inicio-procesos">0</h2>
+                <small class="muted">Solicitudes en revisión</small>
+            </article>
+        </div>
+
+        <div class="panel-card">
+            <h2>Tu actividad en TalentoHn</h2>
+            <p class="muted">
+                Desde aquí puedes consultar tus solicitudes y descubrir
+                las nuevas oportunidades laborales.
+            </p>
+
+            <button class="btn btn-primary" onclick="irASeccion('postulaciones')">
+                Consultar mis postulaciones
+            </button>
+        </div>
+    </section>
+
+    <!-- BUSCAR VACANTES -->
+    <section id="vacantes" class="pane">
+        <div class="panel-card">
+            <h2>Vacantes disponibles</h2>
+
+            <p class="muted">
+                Encuentra oportunidades de acuerdo con tus intereses.
+            </p>
+
+            <div class="filter">
+                <input
+                    id="q-vacante"
+                    placeholder="Buscar cajera, gerente, administrador..."
+                >
+
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    onclick="buscarVacantes()"
+                >
+                    Buscar
+                </button>
+            </div>
+
+            <div id="lista-vacantes" class="items"></div>
+        </div>
+    </section>
+
+    <!-- EXPLORAR EMPRESAS -->
+    <section id="empresas" class="pane">
+        <div class="panel-card">
+            <h2>Explorar empresas</h2>
+
+            <p class="muted">
+                Conoce las empresas que forman parte de TalentoHn
+                y consulta sus oportunidades laborales.
+            </p>
+
+            <div id="lista-empresas" class="lista-empresas">
+                <p class="muted">Cargando empresas...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MIS POSTULACIONES -->
+    <section id="postulaciones" class="pane">
+        <div class="panel-card">
+            <h2>Mis postulaciones</h2>
+
+            <p class="muted">
+                Consulta el avance de tus solicitudes y las visitas
+                que reciben tus datos profesionales.
+            </p>
+
+            <div class="panel-grid" id="resumen-postulaciones">
+
+                <article class="item">
+                    <b>✓ &nbsp; Postulado</b>
+                    <h2 id="stat-postulado">0</h2>
+                    <small>Solicitudes enviadas</small>
+                </article>
+
+                <article class="item">
+                    <b>◉ &nbsp; CV visto</b>
+                    <h2 id="stat-cv-visto">0</h2>
+                    <small>Consultas de empresas</small>
+                </article>
+
+                <article class="item">
+                    <b>▣ &nbsp; En proceso</b>
+                    <h2 id="stat-en-proceso">0</h2>
+                    <small>Recibidas o en revisión</small>
+                </article>
+
+                <article class="item">
+                    <b>☆ &nbsp; Finalista</b>
+                    <h2 id="stat-finalista">0</h2>
+                    <small>Perfiles preseleccionados</small>
+                </article>
+
+            </div>
+
+            <h3>Historial de solicitudes</h3>
+            <div id="lista-postulaciones" class="items"></div>
+        </div>
+    </section>
+
+    <p id="mensaje" class="muted"></p>
+
+</main>
+
+<!-- MODAL PARA EDITAR EL CV -->
+<div id="modal-cv" class="modal-detalle modal-cv">
+    <div class="modal-contenido modal-cv-contenido">
+
+        <button
+            type="button"
+            class="modal-cerrar"
+            onclick="cerrarEditorCV()"
+        >×</button>
+
+        <div class="cv-modal-encabezado">
+            <span class="eyebrow">MI INFORMACIÓN PROFESIONAL</span>
+            <h2>Mi currículum vitae</h2>
+            <p class="muted">
+                Administra tus datos y mantén actualizado tu perfil.
+            </p>
+        </div>
+
+        <div class="cv-tabs">
+            <button type="button" class="active" data-cv-tab="perfil">
+                Datos personales
+            </button>
+
+            <button type="button" data-cv-tab="experiencia">
+                Experiencia
+            </button>
+
+            <button type="button" data-cv-tab="formacion">
+                Formación
+            </button>
+
+            <button type="button" data-cv-tab="habilidades">
+                Habilidades
+            </button>
+        </div>
+
+        <!-- DATOS PERSONALES -->
+        <section id="perfil" class="pane active">
+            <div class="panel-card">
+                <h2>Datos personales</h2>
+
+                <form id="form-perfil" class="form">
+
+                    <label>
+                        Nombres
+                        <input name="nombres" required>
+                    </label>
+
+                    <label>
+                        Apellidos
+                        <input name="apellidos" required>
+                    </label>
+
+                    <label>
+                        Identidad / documento
+                        <input name="documento">
+                    </label>
+
+                    <label>
+                        Fecha de nacimiento
+                        <input name="fecha_nacimiento" type="date">
+                    </label>
+
+                    <label>
+                        Teléfono
+                        <input name="telefono">
+                    </label>
+
+                    <label>
+                        Dirección / ciudad
+                        <input name="direccion">
+                    </label>
+
+                    <label class="wide">
+                        Resumen profesional
+                        <textarea
+                            name="resumen_profesional"
+                            placeholder="Describe tu perfil, conocimientos y objetivos..."
+                        ></textarea>
+                    </label>
+
+                    <label class="wide">
+                        Visibilidad del CV
+                        <select name="visibilidad_cv">
+                            <option value="empresas_registradas">
+                                Visible para empresas registradas
+                            </option>
+                            <option value="solo_postulaciones">
+                                Solo empresas donde me postule
+                            </option>
+                        </select>
+                    </label>
+
+                    <div class="wide">
+                        <h3>Mi fotografía</h3>
+
+                        <div class="foto-contenedor">
+
+                            <img
+                                id="foto-preview-form"
+                                class="avatar"
+                                alt="Vista previa de fotografía"
+                                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110' viewBox='0 0 110 110'%3E%3Crect width='110' height='110' rx='55' fill='%23eee5dc'/%3E%3Ccircle cx='55' cy='40' r='20' fill='%23b9a18c'/%3E%3Cpath d='M18 105c3-27 18-39 37-39s34 12 37 39' fill='%23b9a18c'/%3E%3C/svg%3E"
+                            >
+
+                            <div class="foto-info">
+                                <label for="foto-file">
+                                    Selecciona una fotografía
+                                </label>
+
+                                <input
+                                    id="foto-file"
+                                    type="file"
+                                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                                >
+
+                                <p>
+                                    Formatos permitidos: JPG, JPEG, PNG y WEBP.
+                                    Tamaño máximo: 5 MB.
+                                </p>
+
+                                <div class="foto-botones">
+                                    <button
+                                        type="button"
+                                        id="btn-subir-foto"
+                                        class="btn btn-primary"
+                                    >
+                                        Subir fotografía
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wide">
+                        <button type="submit" class="btn btn-primary">
+                            Guardar mis datos
+                        </button>
+
+                        <a
+                            class="btn btn-light"
+                            href="#"
+                            onclick="descargarCV();return false"
+                        >
+                            Descargar CV PDF
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- EXPERIENCIA -->
+        <section id="experiencia" class="pane">
+            <div class="panel-card">
+                <h2>Experiencia laboral</h2>
+
+                <form id="form-exp" class="form">
+
+                    <label>
+                        Empresa
+                        <input name="empresa" required>
+                    </label>
+
+                    <label>
+                        Cargo
+                        <input name="cargo" required placeholder="Ej. Cajera">
+                    </label>
+
+                    <label>
+                        Fecha de inicio
+                        <input name="fecha_inicio" type="date" required>
+                    </label>
+
+                    <label>
+                        Fecha de finalización
+                        <input name="fecha_fin" type="date">
+                    </label>
+
+                    <label class="wide">
+                        Funciones y logros
+                        <textarea name="descripcion"></textarea>
+                    </label>
+
+                    <div class="wide">
+                        <button type="submit" class="btn btn-primary">
+                            Agregar experiencia
+                        </button>
+                    </div>
+
+                </form>
+
+                <h3>Mis experiencias</h3>
+                <div id="mis-experiencias" class="items"></div>
+            </div>
+        </section>
+
+        <!-- FORMACIÓN -->
+        <section id="formacion" class="pane">
+            <div class="panel-card">
+                <h2>Formación académica</h2>
+
+                <form id="form-edu" class="form">
+
+                    <label>
+                        Institución
+                        <input name="institucion" required>
+                    </label>
+
+                    <label>
+                        Título / nivel académico
+                        <input name="titulo" required>
+                    </label>
+
+                    <label>
+                        Inicio
+                        <input name="fecha_inicio" type="date" required>
+                    </label>
+
+                    <label>
+                        Finalización
+                        <input name="fecha_fin" type="date">
+                    </label>
+
+                    <label>
+                        Estado
+                        <select name="estado">
+                            <option value="finalizada">Finalizada</option>
+                            <option value="en_curso">En curso</option>
+                            <option value="incompleta">Incompleta</option>
+                        </select>
+                    </label>
+
+                    <div class="wide">
+                        <button type="submit" class="btn btn-primary">
+                            Agregar formación
+                        </button>
+                    </div>
+
+                </form>
+
+                <h3>Mi formación</h3>
+                <div id="mis-formaciones" class="items"></div>
+            </div>
+        </section>
+
+        <!-- HABILIDADES -->
+        <section id="habilidades" class="pane">
+            <div class="panel-card">
+                <h2>Mis habilidades</h2>
+
+                <form id="form-hab" class="form">
+
+                    <label>
+                        Habilidad
+                        <input
+                            name="nombre"
+                            required
+                            placeholder="Atención al cliente"
+                        >
+                    </label>
+
+                    <label>
+                        Nivel
+                        <select name="nivel">
+                            <option value="basico">Básico</option>
+                            <option value="intermedio">Intermedio</option>
+                            <option value="avanzado">Avanzado</option>
+                        </select>
+                    </label>
+
+                    <div class="wide">
+                        <button type="submit" class="btn btn-primary">
+                            Agregar habilidad
+                        </button>
+                    </div>
+
+                </form>
+
+                <h3>Mis habilidades registradas</h3>
+                <div id="mis-habilidades" class="items"></div>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<!-- MODAL PARA DETALLES DE EMPRESAS Y VACANTES -->
+<div id="modal-detalle" class="modal-detalle">
+    <div class="modal-contenido">
+
+        <button
+            type="button"
+            class="modal-cerrar"
+            onclick="cerrarModal()"
+        >×</button>
+
+        <div id="contenido-detalle"></div>
+
+    </div>
+</div>
+
+<script src="candidato.js"></script>
+
+</body>
+</html>

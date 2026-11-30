@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administración | TalentoHn</title><link rel="stylesheet" href="styles.css">
+<style>
+.admin-page{max-width:1200px;margin:42px auto;padding:0 22px}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}.admin-head h1{margin:6px 0;color:#38291F}.admin-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.admin-tabs button{border:1px solid #EDE3D2;background:#fff;padding:11px 18px;border-radius:12px;color:#38291F;font-weight:700;cursor:pointer}.admin-tabs button.active{background:#38291F;color:#fff;border-color:#38291F}.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:24px}.admin-stat{background:#fff;border:1px solid #EDE3D2;border-radius:16px;padding:20px;box-shadow:0 8px 25px rgba(56,41,31,.06)}.admin-stat strong{display:block;font-size:28px;color:#B77A16}.admin-stat span{color:#827568;font-size:13px}.admin-table-wrap{overflow:auto;background:#fff;border:1px solid #EDE3D2;border-radius:16px}.admin-table{width:100%;border-collapse:collapse;min-width:650px}.admin-table th,.admin-table td{padding:14px 16px;text-align:left;border-bottom:1px solid #F1E5CE;font-size:14px}.admin-table th{background:#FFF8E8;color:#594332}.admin-table tr:last-child td{border-bottom:0}.admin-action{border:0;background:#FBE9E5;color:#9D3427;border-radius:9px;padding:8px 11px;cursor:pointer;font-weight:700}.admin-empty{padding:30px;text-align:center;color:#827568}.admin-note{color:#827568;font-size:13px;margin-top:14px}.admin-error{background:#FFF1CE;color:#594332;padding:14px;border-radius:12px;margin:14px 0}
+</style></head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">TH</span><span>Talento<span class="accent">Hn</span></span></a><div class="nav-actions"><span id="admin-email" class="muted"></span><button class="btn btn-light" onclick="salirAdmin()">Cerrar sesión</button></div></header>
+<main class="admin-page">
+<div class="admin-head"><div><span class="eyebrow">CENTRO DE CONTROL</span><h1>Panel de administración</h1><p class="muted">Administra candidatos, empresas, usuarios y oportunidades.</p></div><button class="btn btn-primary" onclick="cargarTodo()">Actualizar información</button></div>
+<div id="admin-error"></div><div id="admin-stats" class="admin-stats"></div>
+<div class="admin-tabs"><button class="active" data-tab="candidatos" onclick="cambiarTab('candidatos',this)">Candidatos</button><button data-tab="empresas" onclick="cambiarTab('empresas',this)">Empresas</button><button data-tab="usuarios" onclick="cambiarTab('usuarios',this)">Usuarios</button><button data-tab="vacantes" onclick="cambiarTab('vacantes',this)">Vacantes</button></div>
+<section class="admin-table-wrap"><div id="admin-tabla"><p class="admin-empty">Cargando información...</p></div></section>
+<p class="admin-note">Las eliminaciones son permanentes. Al eliminar una empresa también se eliminan sus vacantes y postulaciones relacionadas.</p>
+</main><div id="toast" class="toast"></div>
+<script src="admin.js"></script></body></html>
